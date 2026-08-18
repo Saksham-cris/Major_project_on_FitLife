@@ -7,11 +7,9 @@ st.set_page_config(
     page_icon="🏋️",
     layout="wide"
 )
-
 st.title("FitLife - Fitness Activity & Health Metrics Dashboard")
 
 st.write("Fitness Activity and Health Analysis")
-
 
 # Read the file
 df = pd.read_csv(
@@ -24,11 +22,10 @@ df["Date"] = pd.to_datetime(df["Date"])
 df["Month"] = df["Date"].dt.month_name()
 
 months = [
-    "January", "February", "March", "April",
-    "May", "June", "July", "August",
-    "September", "October", "November", "December"
+    "January","February","March","April",
+    "May","June","July","August",
+    "September","October","November","December"
 ]
-
 
 # Sidebar
 st.sidebar.header("Filters")
@@ -52,10 +49,8 @@ apply = st.sidebar.button("Apply Filters")
 
 reset = st.sidebar.button("Reset")
 
-
 if reset:
     st.rerun()
-
 
 # Filtering
 if apply:
@@ -119,7 +114,7 @@ else:
     )
 
 
-    c1, c2, c3, c4 = st.columns(4)
+    c1,c2,c3,c4=st.columns(4)
 
     c1.metric(
         "Average Steps",
@@ -141,7 +136,6 @@ else:
         f"{data['BMI'].mean():.1f}"
     )
 
-
     # -------------------------------
     # DATA
     # -------------------------------
@@ -152,7 +146,6 @@ else:
         data,
         use_container_width=True
     )
-
 
     # -------------------------------
     # STEPS
@@ -177,7 +170,6 @@ else:
 
     plt.close()
 
-
     # -------------------------------
     # CALORIES
     # -------------------------------
@@ -200,7 +192,6 @@ else:
     st.pyplot(fig)
 
     plt.close()
-
 
     # -------------------------------
     # ACTIVITY CHART
@@ -252,7 +243,6 @@ else:
             f"{data['Calories_Burned'].mean():.0f}"
         )
 
-
     # -------------------------------
     # CALORIES BY ACTIVITY
     # -------------------------------
@@ -281,7 +271,6 @@ else:
 
         plt.close()
 
-
     # -------------------------------
     # EXERCISE AND CALORIES
     # -------------------------------
@@ -302,7 +291,6 @@ else:
 
     plt.close()
 
-
     # -------------------------------
     # STEPS HISTOGRAM
     # -------------------------------
@@ -322,7 +310,6 @@ else:
     st.pyplot(fig)
 
     plt.close()
-
 
     # -------------------------------
     # WEIGHT
@@ -347,7 +334,6 @@ else:
 
     plt.close()
 
-
     # -------------------------------
     # BMI
     # -------------------------------
@@ -370,7 +356,6 @@ else:
     st.pyplot(fig)
 
     plt.close()
-
 
     # -------------------------------
     # MONTHLY STEPS
@@ -407,7 +392,6 @@ else:
 
         plt.close()
 
-
     # -------------------------------
     # SLEEP AND STEPS
     # -------------------------------
@@ -427,7 +411,6 @@ else:
     st.pyplot(fig)
 
     plt.close()
-
 
     # -------------------------------
     # WATER
@@ -451,7 +434,6 @@ else:
     st.pyplot(fig)
 
     plt.close()
-
 
     # -------------------------------
     # STATISTICS
